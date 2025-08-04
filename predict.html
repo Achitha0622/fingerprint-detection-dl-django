@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Blood Group Prediction</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(-45deg, #ffd6e0, #d6f0ff, #ffe6cc, #ccf2ff);
+      background-size: 400% 400%;
+      animation: gradientMove 10s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .form-container {
+      background: #ffffffcc;
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+      width: 420px;
+      text-align: center;
+    }
+
+    .form-container h1 {
+      color: #d6336c;
+      font-size: 26px;
+      margin-bottom: 25px;
+    }
+
+    .form-container input,
+    .form-container select {
+      width: 90%;
+      padding: 12px;
+      margin-bottom: 16px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      transition: box-shadow 0.2s;
+    }
+
+    .form-container input:focus,
+    .form-container select:focus {
+      box-shadow: 0 0 6px rgba(255, 64, 129, 0.5);
+    }
+
+    .form-container button {
+      width: 90%;
+      padding: 12px;
+      border: none;
+      background: #ff4081;
+      color: white;
+      font-weight: bold;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .form-container button:hover {
+      background: #e91e63;
+      transform: translateY(-2px);
+    }
+
+    .form-container a {
+      display: inline-block;
+      margin-top: 20px;
+      color: #0077cc;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .form-container a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h1>Upload Fingerprint to Predict</h1>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <input type="text" name="first_name" placeholder="First Name" required />
+      <input type="text" name="last_name" placeholder="Last Name" required />
+      <select name="gender" required>
+        <option value="" disabled selected>Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+      <input type="number" name="age" placeholder="Age" required min="0" />
+      <input type="file" name="image" accept="image/*" required />
+      <button type="submit">Predict Blood Group</button>
+    </form>
+    <a href="{% url 'home_view' %}">← Back to Home</a>
+  </div>
+
+  <script>
+    // Store last name for result page personalization
+    document.querySelector("form").addEventListener("submit", function () {
+      const lastName = document.querySelector("input[name='last_name']").value;
+      sessionStorage.setItem("lastName", lastName);
+    });
+  </script>
+</body>
+</html>

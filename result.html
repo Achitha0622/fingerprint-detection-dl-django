@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Result - Blood Group Prediction</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ffdde1, #cceeff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .result-container {
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 450px;
+            position: relative;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-container h1 {
+            font-size: 24px;
+            color: #d6336c;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: #ff4081;
+            font-weight: bold;
+        }
+
+        .blood-drop {
+            width: 80px;
+            height: 100px;
+            background: #ff4d6d;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            margin: 20px auto;
+            position: relative;
+            animation: bounce 1.5s infinite;
+        }
+
+        .blood-drop::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 22px;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .result-container a {
+            display: inline-block;
+            margin: 10px 10px 0;
+            padding: 10px 20px;
+            background: #ff4081;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .result-container a:hover {
+            background: #e91e63;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="result-container">
+        {% if result %}
+            <h1>Dear <span id="user-name" class="highlight">User</span>,<br>
+            your predicted blood group is <span class="highlight">{{ result }}</span>.</h1>
+            <div class="blood-drop"></div>
+        {% else %}
+            <h1>No prediction available.</h1>
+        {% endif %}
+        <a href="{% url 'predict_blood_group' %}">Try Another Prediction</a>
+        <a href="{% url 'home_view' %}">Back to Home</a>
+    </div>
+
+    <script>
+        const storedName = sessionStorage.getItem("lastName") || "User";
+        document.getElementById("user-name").innerText = storedName;
+    </script>
+
+</body>
+</html>
